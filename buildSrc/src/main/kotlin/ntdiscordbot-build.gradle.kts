@@ -1,5 +1,4 @@
 import com.diffplug.spotless.LineEnding
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.shadowJar
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.gradle.internal.extensions.stdlib.capitalized
@@ -12,7 +11,7 @@ plugins {
     `java-library`
     id("com.gradleup.shadow")
     id("com.diffplug.spotless")
-    id("com.github.ben-manes.versions")
+    id("io.github.ben-manes.versions")
 }
 
 val baseGroup = "re.neotamia.discordbot"
@@ -147,7 +146,7 @@ project.afterEvaluate {
             repositories {
                 mavenLocal()
                 maven {
-                    var repository = System.getProperty("repository.name", "snapshots")
+                    val repository = System.getProperty("repository.name", "snapshots")
                     name = "neotamia${repository.capitalized()}"
                     url = uri("https://repo.neotamia.re/$repository")
                     credentials(PasswordCredentials::class) {
